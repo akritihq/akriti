@@ -54,18 +54,29 @@ Out of scope:
 
 ## Supply chain
 
-The project's security posture is deliberately front-loaded, because it is far
-cheaper now than retrofitted:
+This section lists what is in place today and what is not yet. We update it
+when that changes, and we do not describe a measure here before it runs.
 
-- **Trusted Publishing** to PyPI — no long-lived API tokens.
-- **Sigstore signing** of release artifacts.
-- **SBOM** generated per release.
-- **OpenSSF Scorecard** in CI.
-- **Enforced 2FA** across the `akritihq` organisation.
-- **Pinned, audited dependency closure.** The default install is
-  permissive-licensed only, and `tools/check_license_closure.py` fails CI if a
+**In place:**
+
+- **An audited dependency closure.** The default install pulls in no
+  third-party packages, and `tools/check_license_closure.py` fails CI if a
   copyleft or unlicensed package enters it. See
   [DEPENDENCIES.md](DEPENDENCIES.md).
+- **Dependabot** for Python dependencies and GitHub Actions.
+- **Branch protection** on `main`, with code-owner review required.
+- **Trusted Publishing** to PyPI is configured in the release workflow
+  (OpenID Connect, no long-lived API tokens), and that workflow pins its
+  actions to commit SHAs. Releases 0.1.0 and 0.2.0 predate it and were
+  uploaded by hand; the next release is the first to go through it.
+
+**Not yet in place:**
+
+- **Signed release artifacts.** Publishing through Trusted Publishing will
+  attach Sigstore-based PyPI attestations; no release has them yet.
+- **An SBOM per release.**
+- **OpenSSF Scorecard** in CI.
+- **Required two-factor authentication** across the `akritihq` organisation.
 
 ### A note on dependencies
 
